@@ -1,0 +1,65 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { getAllPosts, getPost } from "@/lib/posts";
+
+type Props = {
+  params: Promise<{ slug: string }>;
+};
+
+// 这页必须先拿到 slug 才能渲染，允许它等参数（关掉开发模式的性能提示）
+export const instant = false;
+
+// 构建时告诉 Next：这些 slug 都要提前生成静态页面
+export async function generateStaticParams() {
+  const posts = await getAllPosts();
+  return posts.map((post) => ({ slug: post.slug }));
+}
+
+// 每篇文章自己的 SEO 信息
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const post = await getPost(slug);
+
+  if (!post) return { title: "文章不存在" };
+
+  return {
+    title: `${post.title} | 我的练习站`,
+    description: post.summary,
+  };
+}
+
+export default async function PostPage({ params }: Props) {
+  // params 是个 Promise，要先 await 才能拿到 slug
+  const { slug } = await params;
+  const post = await getPost(slug);
+
+  // 没有这篇文章 → 直接显示 404 页面
+  if (!post) notFound();
+
+  return (
+    <article>
+      <Link
+        href="/blog"
+        className="text-sm text-zinc-500 transition hover:text-blue-600"
+      >
+        ← 返回文章列表
+      </Link>
+
+      <h1 className="mt-6 text-3xl font-bold tracking-tight">{post.title}</h1>
+
+      <div className="mt-3 flex items-center gap-3 text-xs text-zinc-400">
+        <span className="rounded-full bg-zinc-100 px-2 py-0.5 font-medium text-zinc-500">
+          {post.tag}
+        </span>
+        <time>{post.date}</time>
+      </div>
+
+      {/* 这是我们自己生成的 HTML（不是用户输入的），所以可以安全插入 */}
+      <div
+        className="post-body mt-10"
+        dangerouslySetInnerHTML={{ __html: post.html }}
+      />
+    </article>
+  );
+}
