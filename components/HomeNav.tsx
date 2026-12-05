@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useState } from "react";
 
 const sections = [
@@ -56,14 +55,6 @@ export default function HomeNav() {
             </a>
           </li>
         ))}
-        <li>
-          <Link href="/contact" className="group flex items-center gap-4">
-            <span className="h-px w-10 bg-slate-600 transition-all duration-300 group-hover:w-24 group-hover:bg-slate-200" />
-            <span className="font-mono text-xs uppercase tracking-[0.2em] text-slate-500 transition group-hover:text-slate-200">
-              Contact
-            </span>
-          </Link>
-        </li>
       </ul>
     </nav>
   );

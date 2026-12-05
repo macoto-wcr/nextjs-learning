@@ -1,4 +1,4 @@
-import Link from "next/link";
+import ArticleCard from "@/components/ArticleCard";
 import HomeNav from "@/components/HomeNav";
 import { getAllPosts } from "@/lib/posts";
 
@@ -36,7 +36,7 @@ export default async function Home() {
           <HomeNav />
         </div>
 
-        <ul className="mt-12 flex items-center gap-5 lg:mt-0">
+        <ul className="mt-12 flex items-center justify-center gap-5 lg:mt-0">
           <li>
             <a
               href="https://github.com/macoto-wcr"
@@ -90,40 +90,10 @@ export default async function Home() {
           </div>
         </section>
 
-        <section id="articles" className="mt-48 scroll-mt-12 sm:pl-10">
-          <div className="space-y-24">
+        <section id="articles" className="mt-48 scroll-mt-12">
+          <div className="space-y-1">
             {posts.map((post) => (
-              <Link
-                key={post.slug}
-                href={`/blog/${post.slug}`}
-                className="group grid gap-2 sm:grid-cols-[140px_1fr] sm:gap-8"
-              >
-                <p className="font-mono text-xs uppercase tracking-[0.1em] text-slate-500">
-                  {post.date}
-                </p>
-
-                <div>
-                  <h3 className="flex items-start gap-1.5 text-lg font-semibold text-slate-200 transition group-hover:text-accent">
-                    {post.title}
-                    <span
-                      aria-hidden="true"
-                      className="mt-1 text-sm transition duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                    >
-                      ↗
-                    </span>
-                  </h3>
-
-                  <p className="mt-2 text-sm leading-6 text-slate-400">
-                    {post.summary}
-                  </p>
-
-                  <div className="mt-3 flex flex-wrap gap-2">
-                    <span className="rounded-full bg-accent/10 px-3 py-1 font-mono text-xs text-accent">
-                      {post.tag}
-                    </span>
-                  </div>
-                </div>
-              </Link>
+              <ArticleCard key={post.slug} post={post} />
             ))}
           </div>
         </section>

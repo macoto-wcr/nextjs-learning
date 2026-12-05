@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "Eric Wu | Frontend Engineer",
+    default: "Eric Wu",
     template: "%s | Eric Wu",
   },
   description:
