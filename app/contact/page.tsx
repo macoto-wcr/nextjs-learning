@@ -2,17 +2,24 @@ import Link from "next/link";
 
 export default function Contact() {
   return (
-    <div className="py-12">
-      <p className="font-mono text-sm text-accent">Contact</p>
-      <h1 className="mt-3 text-4xl font-bold tracking-tight text-foreground">
-        联系我
+    <div className="mx-auto max-w-3xl py-12 lg:py-24">
+      <Link
+        href="/"
+        className="font-mono text-xs uppercase tracking-[0.2em] text-accent transition hover:underline"
+      >
+        ← Home
+      </Link>
+
+      <h1 className="mt-8 text-4xl font-bold tracking-tight text-slate-200 sm:text-5xl">
+        Contact
       </h1>
-      <p className="mt-4 max-w-xl text-sm leading-7 text-muted">
-        想聊前端、足球，或者有项目想合作，随时找我。一般当天回复。
+      <p className="mt-4 max-w-xl text-sm leading-7 text-slate-400">
+        Want to talk frontend, football, or collaborate on a project? Reach out
+        anytime.
       </p>
 
       <div className="mt-10 grid gap-3 sm:grid-cols-2">
-        {/* 邮箱 */}
+        {/* Email */}
         <a
           href="mailto:1336530171@qq.com"
           className="group flex items-center gap-4 rounded-lg border border-line bg-card/60 p-5 transition hover:-translate-y-0.5 hover:border-accent/40 hover:bg-card"
@@ -21,7 +28,7 @@ export default function Contact() {
             📮
           </span>
           <span className="min-w-0">
-            <span className="block font-mono text-xs text-muted">邮箱</span>
+            <span className="block font-mono text-xs text-muted">Email</span>
             <span className="block truncate text-sm font-medium text-foreground transition group-hover:text-accent">
               1336530171@qq.com
             </span>
@@ -46,13 +53,6 @@ export default function Contact() {
           </span>
         </a>
       </div>
-
-      <Link
-        href="/"
-        className="mt-12 inline-block font-mono text-xs text-accent transition hover:underline"
-      >
-        ← 回首页
-      </Link>
     </div>
   );
 }

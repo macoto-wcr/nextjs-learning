@@ -38,12 +38,12 @@ export default async function PostPage({ params }: Props) {
   if (!post) notFound();
 
   return (
-    <article className="py-12">
+    <article className="mx-auto max-w-3xl py-12 lg:py-24">
       <Link
         href="/blog"
-        className="font-mono text-xs text-accent transition hover:underline"
+        className="font-mono text-xs uppercase tracking-[0.2em] text-accent transition hover:underline"
       >
-        ← 返回文章列表
+        ← Back to articles
       </Link>
 
       <header className="mt-10 border-b border-line pb-8">
