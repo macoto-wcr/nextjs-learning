@@ -36,7 +36,7 @@ export default async function Home() {
           <HomeNav />
         </div>
 
-        <ul className="mt-12 flex items-center justify-start gap-5 lg:mt-0">
+        <ul className="mt-12 flex items-center justify-start gap-5 pl-20 sm:pl-[104px] lg:mt-0">
           <li>
             <a
               href="https://github.com/macoto-wcr"
