@@ -79,8 +79,8 @@ export default async function Home() {
             </p>
 
             <p>
-              In my spare time, you can usually find me climbing, playing
-              tennis, hanging out with my wife and two cats, or running around
+              In my spare time, you can usually find me hiking, playing
+              football, hanging out with my friends, or running around
               Hyrule searching for{" "}
               <strong className="font-medium text-slate-100">
                 Korok seeds
