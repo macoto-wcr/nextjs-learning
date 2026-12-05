@@ -11,7 +11,7 @@ React Router 里每个页面都要注册一条 `<Route path element>`，加一�
 
 ## 现在是文件夹
 
-app/about/page.tsx 自动就是 /about。启动时 Next 扫一遍 app 目录，生成一张"网址 → 文件"的表，访问时查表。
+app/blog/page.tsx 自动就是 /blog。启动时 Next 扫一遍 app 目录，生成一张"网址 → 文件"的表，访问时查表。
 
 ## 只有 page 这个文件名才算页面
 
