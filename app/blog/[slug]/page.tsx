@@ -43,7 +43,7 @@ export default async function PostPage({ params }: Props) {
         href="/blog"
         className="font-mono text-xs uppercase tracking-[0.2em] text-accent transition hover:underline"
       >
-        ← Back to articles
+        ← Back
       </Link>
 
       <header className="mt-10 border-b border-line pb-8">
