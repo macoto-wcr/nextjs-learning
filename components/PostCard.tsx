@@ -6,20 +6,18 @@ export default function PostCard({ post }: { post: Post }) {
   return (
     <Link
       href={`/blog/${post.slug}`}
-      className="group block rounded-xl border border-zinc-200 p-6 transition hover:-translate-y-0.5 hover:border-blue-500 hover:shadow-sm"
+      className="group block rounded-lg border border-line bg-card/60 p-6 transition hover:-translate-y-1 hover:border-accent/40 hover:bg-card"
     >
-      <div className="flex items-center gap-3 text-xs text-zinc-400">
-        <span className="rounded-full bg-zinc-100 px-2 py-0.5 font-medium text-zinc-500">
-          {post.tag}
-        </span>
+      <div className="flex items-center gap-3 font-mono text-xs text-muted">
         <time>{post.date}</time>
+        <span className="text-accent">#{post.tag}</span>
       </div>
 
-      <h2 className="mt-3 text-lg font-semibold group-hover:text-blue-600">
+      <h2 className="mt-3 text-lg font-semibold text-foreground transition group-hover:text-accent">
         {post.title}
       </h2>
 
-      <p className="mt-2 text-sm leading-6 text-zinc-500">{post.summary}</p>
+      <p className="mt-2 text-sm leading-6 text-muted">{post.summary}</p>
     </Link>
   );
 }

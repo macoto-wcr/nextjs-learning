@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!post) return { title: "文章不存在" };
 
   return {
-    title: `${post.title} | 我的练习站`,
+    title: post.title,
     description: post.summary,
   };
 }
@@ -38,22 +38,22 @@ export default async function PostPage({ params }: Props) {
   if (!post) notFound();
 
   return (
-    <article>
+    <article className="py-12">
       <Link
         href="/blog"
-        className="text-sm text-zinc-500 transition hover:text-blue-600"
+        className="font-mono text-xs text-accent transition hover:underline"
       >
         ← 返回文章列表
       </Link>
 
-      <h1 className="mt-6 text-3xl font-bold tracking-tight">{post.title}</h1>
-
-      <div className="mt-3 flex items-center gap-3 text-xs text-zinc-400">
-        <span className="rounded-full bg-zinc-100 px-2 py-0.5 font-medium text-zinc-500">
-          {post.tag}
-        </span>
-        <time>{post.date}</time>
-      </div>
+      <header className="mt-10 border-b border-line pb-8">
+        <p className="font-mono text-xs text-accent">
+          {post.tag} <span className="text-muted">/</span> {post.date}
+        </p>
+        <h1 className="mt-4 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+          {post.title}
+        </h1>
+      </header>
 
       {/* 这是我们自己生成的 HTML（不是用户输入的），所以可以安全插入 */}
       <div

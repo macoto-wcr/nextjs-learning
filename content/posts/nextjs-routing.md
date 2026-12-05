@@ -7,7 +7,7 @@ summary: 文件夹就是网址，page.tsx 就是页面。约定优于配置，�
 
 ## 以前要手写
 
-React Router 里每个页面都要注册一条 <Route path element>，加一个页面就要改一次路由表。
+React Router 里每个页面都要注册一条 `<Route path element>`，加一个页面就要改一次路由表。
 
 ## 现在是文件夹
 

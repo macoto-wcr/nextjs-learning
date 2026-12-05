@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Geist, Geist_Mono } from "next/font/google";
+import Sidebar from "@/components/Sidebar";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -14,8 +15,11 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "我的第一个 Next.js 网站",
-  description: "阶段七第一课练习",
+  title: {
+    default: "吴诚睿 | 前端开发",
+    template: "%s | 吴诚睿",
+  },
+  description: "前端学习笔记、项目复盘，还有一些不务正业的随笔。",
 };
 
 export default function RootLayout({
@@ -26,35 +30,42 @@ export default function RootLayout({
   return (
     <html
       lang="zh-CN"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} h-full`}
     >
-      <body className="min-h-full flex flex-col font-sans">
-        {/* 导航栏：放在 layout 里，所有页面共用 */}
-        <header className="border-b border-zinc-200">
-          <nav className="mx-auto flex max-w-3xl gap-8 px-6 py-4 text-sm">
-            <Link href="/" className="font-semibold hover:text-blue-600">
-              首页
-            </Link>
-            <Link href="/blog" className="font-semibold hover:text-blue-600">
-              文章
-            </Link>
-            <Link href="/about" className="font-semibold hover:text-blue-600">
-              关于
-            </Link>
-            <Link href="/contact" className="font-semibold hover:text-blue-600">
-              联系
-            </Link>
-          </nav>
-        </header>
+      <body className="min-h-full bg-background font-sans text-foreground antialiased">
+        <Sidebar />
 
-        {/* children = 当前网址的 page.tsx */}
-        <main className="mx-auto w-full max-w-3xl flex-1 px-6 py-12">
-          {children}
-        </main>
+        <div className="lg:pl-[280px]">
+          <main className="mx-auto min-h-screen w-full max-w-4xl px-6 pb-24 pt-28 sm:px-12 lg:px-16 lg:pt-24">
+            {children}
+          </main>
 
-        <footer className="border-t border-zinc-200 px-6 py-4 text-center text-sm text-zinc-400">
-          © 2026 我的练习站
-        </footer>
+          <footer className="mx-auto w-full max-w-4xl px-6 pb-10 text-center font-mono text-xs text-muted sm:px-12 lg:px-16">
+            <a
+              href="https://github.com/macoto-wcr"
+              target="_blank"
+              rel="noreferrer"
+              className="transition hover:text-accent"
+            >
+              Built by 吴诚睿
+            </a>
+            <span className="mx-2 text-line">·</span>
+            <Link href="/contact" className="transition hover:text-accent">
+              联系我
+            </Link>
+          </footer>
+        </div>
+
+        {/* 右侧固定邮箱，竖排 */}
+        <div className="fixed bottom-0 right-8 z-30 hidden flex-col items-center gap-6 xl:flex">
+          <a
+            href="mailto:1336530171@qq.com"
+            className="font-mono text-xs tracking-[0.2em] text-muted transition hover:text-accent [writing-mode:vertical-rl]"
+          >
+            1336530171@qq.com
+          </a>
+          <span aria-hidden="true" className="h-24 w-px bg-muted" />
+        </div>
       </body>
     </html>
   );

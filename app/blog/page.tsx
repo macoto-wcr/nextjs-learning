@@ -4,7 +4,7 @@ import { getAllPosts } from "@/lib/posts";
 
 // 这一页自己的 SEO 信息，会覆盖 layout 里的默认值
 export const metadata: Metadata = {
-  title: "文章 | 我的练习站",
+  title: "文章",
   description: "前端学习笔记、项目复盘，还有一些不务正业的随笔。",
 };
 
@@ -13,9 +13,12 @@ export default async function BlogPage() {
   const posts = await getAllPosts();
 
   return (
-    <div>
-      <h1 className="text-3xl font-bold tracking-tight">文章</h1>
-      <p className="mt-4 text-zinc-600 leading-7">
+    <div className="py-12">
+      <p className="font-mono text-sm text-accent">02. Article</p>
+      <h1 className="mt-3 text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
+        文章
+      </h1>
+      <p className="mt-4 max-w-xl text-sm leading-7 text-muted">
         共 {posts.length} 篇。都是学习路上记下来的。
       </p>
 
