@@ -42,7 +42,7 @@ export default async function PostPage({ params }: Props) {
       <header className="relative mt-10 border-b border-line pb-8">
         <Link
           href="/blog"
-          className="inline-block font-mono text-xs tracking-[0.2em] text-accent transition hover:underline sm:absolute sm:right-0 sm:top-4"
+          className="inline-block font-mono text-xs tracking-[0.2em] text-accent transition hover:underline sm:absolute sm:right-0 sm:top-[18px]"
         >
           ← Articles
         </Link>
@@ -50,7 +50,7 @@ export default async function PostPage({ params }: Props) {
         <p className="mt-8 font-mono text-xs text-accent sm:mt-0">
           {post.tag} <span className="text-muted">/</span> {post.date}
         </p>
-        <h1 className="mt-4 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+        <h1 className="mt-4 text-3xl font-bold tracking-tight text-foreground sm:mt-5 sm:text-4xl">
           {post.title}
         </h1>
       </header>
