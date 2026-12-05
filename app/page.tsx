@@ -56,7 +56,7 @@ export default async function Home() {
         <section id="about" className="scroll-mt-12">
           <div className="space-y-6 text-base leading-7 text-slate-300">
             <p>
-              Hi there! I&apos;m Brittany, and I like building things. I&apos;m
+              Hi there! I&apos;m Eric Wu, and I like building things. I&apos;m
               a frontend engineer with expertise in crafting accessible,
               pixel-perfect user interfaces. I take pride in creating
               thoughtful, inclusive products and have a sharp eye for the
